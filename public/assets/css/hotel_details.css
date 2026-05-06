@@ -1,0 +1,610 @@
+    :root {
+        --royal-navy: #0A1628;
+        --deep-gold: #C9A963;
+        --bright-gold: #F1A501;
+        --soft-cream: #FAF8F3;
+        --warm-sand: #F5EFE6;
+        --accent-teal: #2C5F6F;
+        --text-primary: #1A1A1A;
+        --text-secondary: #666666;
+        --shadow-luxury: 0 20px 60px rgba(10, 22, 40, 0.15);
+        --gradient-gold: linear-gradient(135deg, #C9A963 0%, #F1A501 100%);
+        --gradient-royal: linear-gradient(135deg, #0A1628 0%, #1e3a5f 100%);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--soft-cream);
+        color: var(--text-primary);
+        line-height: 1.6;
+    }
+
+    /* ============ MAIN CONTAINER ============ */
+    .hotel-details-wrapper {
+        padding: 80px 0 100px;
+        background: linear-gradient(to bottom, 
+            var(--soft-cream) 0%, 
+            white 50%, 
+            var(--soft-cream) 100%);
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+
+    /* ============ BACK BUTTON ============ */
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--royal-navy);
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 40px;
+        padding: 12px 24px;
+        background: white;
+        border-radius: 50px;
+        border: 2px solid var(--warm-sand);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 5px 15px rgba(10, 22, 40, 0.05);
+    }
+
+    .back-link:hover {
+        transform: translateX(-5px);
+        border-color: var(--deep-gold);
+        box-shadow: 0 10px 25px rgba(201, 169, 99, 0.2);
+    }
+
+    .back-link i {
+        transition: transform 0.3s ease;
+    }
+
+    .back-link:hover i {
+        transform: translateX(-3px);
+    }
+
+    /* ============ GRID LAYOUT ============ */
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 60px;
+        align-items: start;
+    }
+
+    /* ============ IMAGE SECTION ============ */
+    .hotel-image-wrapper {
+        position: relative;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: var(--shadow-luxury);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hotel-image-wrapper:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 80px rgba(10, 22, 40, 0.25);
+    }
+
+    .hotel-main-image {
+        width: 100%;
+        height: 600px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hotel-image-wrapper:hover .hotel-main-image {
+        transform: scale(1.08);
+    }
+
+    .hotel-image-wrapper::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, 
+            transparent 0%, 
+            transparent 60%, 
+            rgba(10, 22, 40, 0.4) 100%);
+        pointer-events: none;
+    }
+
+    /* ============ TIER BADGE ============ */
+    .tier-badge {
+        position: absolute;
+        top: 25px;
+        left: 25px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-weight: 700;
+        color: var(--royal-navy);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        z-index: 10;
+        animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    .tier-badge i {
+        color: var(--bright-gold);
+        font-size: 1.1rem;
+    }
+
+    @keyframes badgePulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    /* ============ HOTEL INFO SECTION ============ */
+    .hotel-info-section {
+        margin-top: 50px;
+    }
+
+    .hotel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        gap: 20px;
+    }
+
+    .hotel-name {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        color: var(--royal-navy);
+        font-weight: 900;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .hotel-stars {
+        display: flex;
+        gap: 4px;
+        color: var(--bright-gold);
+        font-size: 1.3rem;
+        padding: 8px 16px;
+        background: linear-gradient(135deg, #FAF8F3 0%, #F5EFE6 100%);
+        border-radius: 50px;
+        border: 2px solid rgba(241, 165, 1, 0.2);
+    }
+
+    .hotel-location {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        margin-top: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+
+    .hotel-location i {
+        color: var(--deep-gold);
+    }
+
+    .section-divider {
+        border: 0;
+        border-top: 2px solid var(--warm-sand);
+        margin: 40px 0;
+        position: relative;
+    }
+
+    .section-divider::after {
+        content: '✦';
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        color: var(--deep-gold);
+        padding: 0 15px;
+        font-size: 1.2rem;
+    }
+
+    /* ============ DESCRIPTION ============ */
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        color: var(--royal-navy);
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--gradient-gold);
+        border-radius: 10px;
+    }
+
+    .hotel-description {
+        line-height: 1.9;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        padding: 25px;
+        background: linear-gradient(135deg, #FAF8F3 0%, white 100%);
+        border-radius: 20px;
+        border-left: 4px solid var(--deep-gold);
+    }
+
+    /* ============ AMENITIES ============ */
+    .amenities-section {
+        margin-top: 50px;
+    }
+
+    .amenities-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .amenity-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        background: white;
+        border-radius: 15px;
+        border: 2px solid var(--warm-sand);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+
+    .amenity-item:hover {
+        transform: translateX(5px);
+        border-color: var(--deep-gold);
+        background: linear-gradient(135deg, #FAF8F3 0%, white 100%);
+        box-shadow: 0 8px 20px rgba(201, 169, 99, 0.15);
+    }
+
+    .amenity-item i {
+        color: var(--deep-gold);
+        font-size: 1.2rem;
+        min-width: 20px;
+        text-align: center;
+    }
+
+    /* ============ BOOKING CARD ============ */
+    .booking-card-sticky {
+        position: sticky;
+        top: 40px;
+    }
+
+    .booking-card {
+        background: white;
+        border-radius: 30px;
+        padding: 45px;
+        box-shadow: var(--shadow-luxury);
+        border: 3px solid var(--warm-sand);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .booking-card::before {
+        content: '';
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(201, 169, 99, 0.08) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .price-section {
+        margin-bottom: 35px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .price-label {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .price-display {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+
+    .price-value {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        color: var(--royal-navy);
+        font-weight: 900;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .price-period {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    /* ============ UPGRADE NOTICE ============ */
+    .upgrade-notice {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+        padding: 20px;
+        border-radius: 18px;
+        border: 2px dashed var(--deep-gold);
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .upgrade-notice::before {
+        content: '⭐';
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        font-size: 4rem;
+        opacity: 0.1;
+    }
+
+    .upgrade-notice p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--royal-navy);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .upgrade-notice i {
+        color: var(--bright-gold);
+    }
+
+    /* ============ PRICE BREAKDOWN ============ */
+    .price-breakdown {
+        margin-bottom: 35px;
+        padding: 25px;
+        background: linear-gradient(135deg, #FAF8F3 0%, #F5EFE6 100%);
+        border-radius: 18px;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 1rem;
+        color: var(--text-primary);
+    }
+
+    .price-row-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 1.3rem;
+        color: var(--royal-navy);
+        padding-top: 15px;
+        margin-top: 15px;
+        border-top: 2px solid var(--deep-gold);
+    }
+
+    /* ============ BOOKING BUTTON ============ */
+    .btn-confirm {
+        display: block;
+        text-align: center;
+        background: var(--gradient-royal);
+        color: white;
+        text-decoration: none;
+        padding: 22px 40px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 1.15rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 15px 40px rgba(10, 22, 40, 0.3);
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-confirm::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .btn-confirm:hover::before {
+        left: 100%;
+    }
+
+    .btn-confirm:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 50px rgba(10, 22, 40, 0.4);
+    }
+
+    .btn-confirm:active {
+        transform: translateY(-1px);
+    }
+
+    /* ============ SECURITY BADGE ============ */
+    .security-badge {
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .security-badge i {
+        color: var(--deep-gold);
+        font-size: 1rem;
+    }
+
+    /* ============ TRUST INDICATORS ============ */
+    .trust-indicators {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 25px;
+        padding-top: 25px;
+        border-top: 2px dashed var(--warm-sand);
+    }
+
+    .trust-item {
+        text-align: center;
+        padding: 12px;
+        background: linear-gradient(135deg, #FAF8F3 0%, white 100%);
+        border-radius: 12px;
+    }
+
+    .trust-item i {
+        display: block;
+        color: var(--deep-gold);
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+    }
+
+    .trust-item span {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+    }
+
+    /* ============ RESPONSIVE DESIGN ============ */
+    @media (max-width: 1024px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .booking-card-sticky {
+            position: static;
+        }
+
+        .hotel-main-image {
+            height: 450px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hotel-details-wrapper {
+            padding: 40px 0 60px;
+        }
+
+        .container {
+            padding: 0 20px;
+        }
+
+        .hotel-header {
+            flex-direction: column;
+        }
+
+        .hotel-name {
+            font-size: 2rem;
+        }
+
+        .hotel-main-image {
+            height: 350px;
+        }
+
+        .amenities-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .booking-card {
+            padding: 30px 25px;
+        }
+
+        .trust-indicators {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .tier-badge {
+            top: 15px;
+            left: 15px;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+        }
+
+        .hotel-name {
+            font-size: 1.6rem;
+        }
+
+        .price-value {
+            font-size: 2.5rem;
+        }
+
+        .btn-confirm {
+            padding: 18px 30px;
+            font-size: 1rem;
+        }
+    }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* ============ SELECTION STYLING ============ */
+    ::selection {
+        background: var(--deep-gold);
+        color: white;
+    }
+
+    ::-moz-selection {
+        background: var(--deep-gold);
+        color: white;
+    }
+
+    /* ============ SMOOTH SCROLLING ============ */
+    html {
+        scroll-behavior: smooth;
+    }

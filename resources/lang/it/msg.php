@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'destinations' => 'Destinations',
+    'wishlist' => 'My Wishlist',
+    'how_it_works' => 'How It Works',
+    'packages' => 'Packages',
+    'planner' => 'AI Planner',
+    'login' => 'Log In',
+    'get_started' => 'Get Started',
+    'my_trips' => 'My Trips',
+    'hero_tag' => "La piattaforma di viaggio n. 1 in Egitto alimentata dall'IA",
+'hero_title' => 'Scopri l\'<br><em>Egitto</em><br><strong>Come Mai Prima d\'Ora</strong>',
+'hero_desc' => 'Dalle antiche piramidi alle acque cristalline del Mar Rosso.',
+'btn_explore' => 'Esplora i viaggi',
+'btn_ai' => 'Prova il pianificatore AI',
+'trips_hero_title' => 'Scopri l\'Egitto<br>Come <em>Mai</em> Prima d\'Ora',
+'trips_hero_sub' => 'Meraviglie antiche. Intelligenza moderna. Il tuo viaggio perfetto in Egitto.',
+'days_label' => 'Giorni',
+'starting_from' => 'A partire da',
+'btn_customize' => 'Personalizza e Prenota',
+'step_duration' => 'Durata',
+'step_group' => 'Gruppo',
+'step_prefs' => 'Preferenze',
+'ai_loader' => 'Creando il tuo viaggio reale...',
+];

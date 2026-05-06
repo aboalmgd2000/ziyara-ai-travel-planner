@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'destinations' => 'Destinations',
+    'wishlist' => 'My Wishlist',
+    'how_it_works' => 'How It Works',
+    'packages' => 'Packages',
+    'planner' => 'AI Planner',
+    'login' => 'Log In',
+    'get_started' => 'Get Started',
+    'my_trips' => 'My Trips',
+    'hero_tag' => "Egypt's #1 AI-Powered Travel Platform",
+    'hero_title' => 'Discover<br><em>Egypt</em><br><strong>Like Never Before</strong>',
+    'hero_desc' => 'From ancient pyramids to crystal-clear Red Sea waters — plan your perfect Egyptian adventure.',
+    'btn_explore' => 'Explore Trips',
+    'btn_ai' => 'Try AI Planner',
+    'trips_hero_title' => 'Discover Egypt<br>Like <em>Never</em> Before',
+'trips_hero_sub' => 'Ancient wonders. Modern intelligence. Your perfect Egyptian journey.',
+'days_label' => 'Days',
+'starting_from' => 'Starting from',
+'btn_customize' => 'Customize & Book',
+'step_duration' => 'Duration',
+'step_group' => 'Group',
+'step_prefs' => 'Preferences',
+'ai_loader' => 'Crafting your royal journey...',
+];
